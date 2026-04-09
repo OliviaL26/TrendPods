@@ -68,12 +68,16 @@ function truncate(text: string = "", max: number) {
 
 async function sendEmail(subject: string, text: string) {
   const resend = new Resend(process.env.RESEND_API_KEY);
-  await resend.emails.send({
+  const { data, error } = await resend.emails.send({
     from: process.env.RESEND_FROM!,
     to: process.env.RECIPIENT_EMAIL!,
     subject,
     text,
   });
+  if (error) {
+    throw new Error(`Resend failed: ${error.message}`);
+  }
+  console.log("Email sent:", data?.id);
 }
 
 // Run with failure alert

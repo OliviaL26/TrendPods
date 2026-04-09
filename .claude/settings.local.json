@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
+      "Bash(./setup)",
+      "Bash(bash -c ':*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/Miki_/AppData/Roaming/**)",
+      "Bash(cmd.exe /c \"where npm\")",
+      "Bash(cmd.exe /c \"where node\")",
+      "Bash(cmd.exe /c \"node --version\")",
+      "Bash(cmd.exe /c \"npm --version\")",
+      "Read(//c/Users/Miki_/.claude/skills/follow-builders/scripts/**)",
+      "Bash(node prepare-digest.js)",
+      "Skill(gstack-plan-devex-review)",
+      "Skill(gstack-plan-devex-review:*)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

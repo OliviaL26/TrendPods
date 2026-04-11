@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "fs";
 import { spawnSync } from "child_process";
 import { Resend } from "resend";
+import { marked } from "marked";
 import "dotenv/config";
 
 const TODAY = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
@@ -68,11 +69,13 @@ function truncate(text: string = "", max: number) {
 
 async function sendEmail(subject: string, text: string) {
   const resend = new Resend(process.env.RESEND_API_KEY);
+  const html = await marked(text);
   const { data, error } = await resend.emails.send({
     from: process.env.RESEND_FROM!,
     to: process.env.RECIPIENT_EMAIL!,
     subject,
-    text,
+    text, // plain-text fallback for clients that don't render HTML
+    html, // rendered markdown
   });
   if (error) {
     throw new Error(`Resend failed: ${error.message}`);
